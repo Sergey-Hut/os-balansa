@@ -675,6 +675,9 @@ function choose(st){
 }
 function next(){
   if(ans[idx]===null) return;
+  /* фиксируем ответ по каждой сфере: Метрика — «Параметры визитов», GA — событие os_answer */
+  try{ var _p={}; _p[(idx+1)+'. '+SPHERES[idx].short]=ans[idx]; ym(110591716,'params',{'ось: ответы':_p}); }catch(e){}
+  try{ if(window.gtag) gtag('event','os_answer',{sphere_num:idx+1, sphere:SPHERES[idx].key, answer:ans[idx], source:SOURCE||'direct'}); }catch(e){}
   if(idx<SPHERES.length-1){ idx++; renderQ(); window.scrollTo({top:0,behavior:'smooth'});
     if(idx===3) track('quiz_25'); else if(idx===6) track('quiz_50'); else if(idx===9) track('quiz_75'); }
   else finishQuiz();

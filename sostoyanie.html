@@ -238,7 +238,13 @@ function renderQ(){
   const box=document.getElementById('qOpts');box.innerHTML='';
   Q.o.forEach(pair=>{
     const b=document.createElement('button');b.className='opt';b.textContent=pair[1];
-    b.onclick=function(){counts[pair[0]]++;step++; if(step<QUESTIONS.length){renderQ();window.scrollTo({top:0,behavior:'smooth'});} else showResult();};
+    b.onclick=function(){
+      counts[pair[0]]++;
+      /* пошаговая воронка: какой вопрос пройден и какой ответ выбран (для анализа «где сливаются») */
+      track('st_q'+(step+1),{answer:pair[0]});
+      step++;
+      if(step<QUESTIONS.length){renderQ();window.scrollTo({top:0,behavior:'smooth'});} else showResult();
+    };
     box.appendChild(b);
   });
 }
