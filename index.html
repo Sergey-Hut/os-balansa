@@ -447,7 +447,7 @@ header p,#heroSub{color:var(--on-muted);margin-top:8px;font-size:.98rem;max-widt
     <div class="tools"><button class="btn" onclick="retake()">↺ Пройти заново</button></div>
   </section>
 
-  <p class="foot">© Юлия · @HD_Yulia · «Ось баланса». Расчёт идёт прямо на твоём экране — все ответы остаются у тебя.</p>
+  <p class="foot">© Юлия · @HD_Yulia · «Ось баланса». Расчёт идёт прямо на твоём экране — все ответы остаются у тебя.<br><a href="/privacy.html" style="color:inherit;text-decoration:underline;opacity:.85">Политика конфиденциальности</a></p>
 </div>
 
 <!-- оверлей шер-карточки (fallback, если системное меню «Поделиться» недоступно) -->
@@ -466,15 +466,19 @@ const CONFIG = {
   telegram:"https://t.me/hd_yulia1",   // ← твой Telegram-канал (@HD_YULIA1)
   endpoint:""                          // ← сюда вставишь ссылку Google-приёмника (Apps Script). Пусто = форма работает, но данные не собираются.
 };
-const SOURCE = (new URLSearchParams(location.search).get('from')||'').slice(0,24);
+let SOURCE = (new URLSearchParams(location.search).get('from')||'').slice(0,24);
+/* источник живёт всю сессию: без ?from= (возврат, переход по внутренним ссылкам) берём сохранённый */
+try{ if(SOURCE) sessionStorage.setItem('os_src', SOURCE); else SOURCE = sessionStorage.getItem('os_src') || ''; }catch(e){}
 let LAST = null;
 let SHARE = null;   // данные для шер-карточки Stories
 var _fb=document.getElementById('firstStepBtn'); if(_fb) _fb.href = CONFIG.telegram;
-if (SOURCE === 'vk') { document.querySelectorAll('.igAfter, .shareCard').forEach(function(el){ el.style.display = 'none'; }); }
+/* РФ-трафик (vk, sost_vk, …): Instagram недоступен — прячем IG-блоки, ведём в Telegram */
+if (SOURCE.indexOf('vk') !== -1) { document.querySelectorAll('.igAfter, .shareCard').forEach(function(el){ el.style.display = 'none'; }); }
 /* ====== ТРЕКИНГ СОБЫТИЙ ВОРОНКИ (Яндекс.Метрика + Google Analytics) ====== */
-function track(goal){
-  try{ if(window.ym) ym(110591716,'reachGoal',goal); }catch(e){}
-  try{ if(window.gtag) gtag('event',goal); }catch(e){}
+function track(goal, extra){
+  var p = Object.assign({source: SOURCE || 'direct'}, extra || {});
+  try{ if(window.ym) ym(110591716,'reachGoal',goal,p); }catch(e){}
+  try{ if(window.gtag) gtag('event',goal,p); }catch(e){}
 }
 /* ====== ЗАМОК «Подробно» до подписки на Instagram ====== */
 function applyIgLock(){

@@ -226,13 +226,19 @@ header p,#heroSub{color:var(--on-muted);margin-top:10px;font-size:.98rem;max-wid
     </div>
 
     <button class="restart" onclick="restart()">↻ Пройти навигатор заново</button>
-    <div class="foot">Юлия Рыжова · трансформационный коуч · 8+ лет с женщинами в кризисах<br><a href="https://hd-yulia.com/">hd-yulia.com</a></div>
+    <div class="foot">Юлия Рыжова · трансформационный коуч · 8+ лет с женщинами в кризисах<br><a href="https://hd-yulia.com/">hd-yulia.com</a> · <a href="/privacy.html">политика конфиденциальности</a></div>
   </section>
 
 </div>
 
 <script>
-function track(g){try{if(window.ym)ym(110591716,'reachGoal',g)}catch(e){}try{if(window.gtag)gtag('event',g)}catch(e){}}
+let SOURCE=(new URLSearchParams(location.search).get('from')||'').slice(0,24);
+try{ if(SOURCE) sessionStorage.setItem('os_src',SOURCE); else SOURCE=sessionStorage.getItem('os_src')||''; }catch(e){}
+function track(g,extra){
+  var p=Object.assign({source:SOURCE||'direct'},extra||{});
+  try{if(window.ym)ym(110591716,'reachGoal',g,p)}catch(e){}
+  try{if(window.gtag)gtag('event',g,p)}catch(e){}
+}
 
 /* 20 признаков (r = забирает силы, g = даёт опору), от первого лица. Порядок перемешан, ярлыки скрыты до результата. */
 var FLAGS = [
