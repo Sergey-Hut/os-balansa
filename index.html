@@ -472,8 +472,8 @@ try{ if(SOURCE) sessionStorage.setItem('os_src', SOURCE); else SOURCE = sessionS
 let LAST = null;
 let SHARE = null;   // данные для шер-карточки Stories
 var _fb=document.getElementById('firstStepBtn'); if(_fb) _fb.href = CONFIG.telegram;
-/* РФ-трафик (vk, sost_vk, …): Instagram недоступен — прячем IG-блоки, ведём в Telegram */
-if (SOURCE.indexOf('vk') !== -1) { document.querySelectorAll('.igAfter, .shareCard').forEach(function(el){ el.style.display = 'none'; }); }
+/* РФ-трафик (vk, sost_vk, tg_pin, tg_post, …): Instagram недоступен — прячем IG-блоки, ведём в Telegram */
+if (SOURCE.indexOf('vk') !== -1 || SOURCE.indexOf('tg') !== -1) { document.querySelectorAll('.igAfter, .shareCard').forEach(function(el){ el.style.display = 'none'; }); }
 /* ====== ТРЕКИНГ СОБЫТИЙ ВОРОНКИ (Яндекс.Метрика + Google Analytics) ====== */
 function track(goal, extra){
   var p = Object.assign({source: SOURCE || 'direct'}, extra || {});
